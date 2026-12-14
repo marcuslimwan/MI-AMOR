@@ -1,0 +1,36 @@
+/* Design team: change the variables below first. Logic lives in app.js; keep element ids. */
+:root{--brand:#a3382f;--ink:#fff;--bg:#fff;--text:#222;--muted:#777;--line:#e6e0dc;--tint:#f7f1ee;--radius:10px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--text);background:var(--bg)}
+[hidden]{display:none!important}
+#banner{background:var(--ink);color:var(--brand);text-align:center;padding:6px;font-size:13px;letter-spacing:.08em;border-bottom:1px solid var(--line)}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:var(--brand);position:sticky;top:0;z-index:5}
+.logo{font:italic 34px 'Brush Script MT','Segoe Script',cursive;color:var(--ink);text-decoration:none}
+nav button{background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;margin-left:16px}
+main{max-width:1000px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;gap:6px}
+.card h3,.card p{margin:0}
+.img{aspect-ratio:1;background:var(--tint);display:grid;place-items:center;font-size:48px;color:var(--brand);border-radius:8px;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:18px;left:18px;background:var(--brand);color:var(--ink);font-size:12px;padding:2px 10px;border-radius:99px;z-index:1}
+#cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--brand);background:none;color:var(--brand);border-radius:99px;padding:4px 14px;cursor:pointer;font:inherit}
+.chip.on{background:var(--brand);color:var(--ink)}
+.btn{background:var(--brand);color:var(--ink);border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+input,select,textarea{width:100%;padding:10px;margin:4px 0;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--text)}
+input[type=radio]{width:auto;margin-right:6px}
+form{max-width:520px}
+.row{display:flex;gap:8px}.row input{flex:1}
+.line{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.line .btn{padding:2px 10px}
+#totals div{display:flex;justify-content:space-between}
+#totals .big{font-weight:700;font-size:18px;margin-top:6px}
+.pay{background:var(--tint);border-radius:var(--radius);padding:12px;margin:8px 0}
+.pay img{max-width:200px;display:block;margin:8px 0}
+.err{color:#b00020}.ok{color:#1b7f3b}
+.hp{position:absolute;left:-9999px}
+footer{text-align:center;padding:30px;color:var(--muted)}
+footer a{color:var(--brand);margin:0 8px}
