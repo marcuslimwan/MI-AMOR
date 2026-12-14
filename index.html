@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Store test</title></head>
+<body>
+  <h1>Store API test</h1>
+  <pre id="out">Loading...</pre>
+  <script>
+    const API_URL = 'PASTE_YOUR_EXEC_URL_HERE';
+    fetch(API_URL + '?action=products')
+      .then(r => r.json())
+      .then(d => document.getElementById('out').textContent = JSON.stringify(d, null, 2))
+      .catch(e => document.getElementById('out').textContent = 'Error: ' + e);
+  </script>
+</body>
+</html>
