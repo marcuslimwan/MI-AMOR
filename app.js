@@ -1,13 +1,18 @@
 /* Storefront logic. Design team: restyle index.html and style.css freely; keep the element ids used here. */
-const API_URL = 'https://script.google.com/macros/s/AKfycbzWZRB1Y9YyZZJPQ8uR5CIkUIHl6gJc_Wo2XJ8spXpgbzvoq3tSfBfCvtJKLSRC9V42/exec';
+const API_URL = 'PASTE_YOUR_EXEC_URL_HERE';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rd = n => Math.round(n * 100) / 100;
 const peso = n => '₱' + Number(n).toLocaleString('en-PH', { minimumFractionDigits: 2 });
+const parse = r => r.text().then(t => {
+  try { return JSON.parse(t); }
+  catch (e) { return { ok: false, error: 'The store server sent an unexpected reply. Check that API_URL is correct and the Apps Script deployment is set to "Anyone".' }; }
+});
+const offline = () => ({ ok: false, error: 'Could not reach the store server. Check API_URL in app.js and your connection.' });
 const api = {
-  get: p => fetch(API_URL + '?' + new URLSearchParams(p)).then(r => r.json()),
-  post: b => fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b) }).then(r => r.json())
+  get: p => fetch(API_URL + '?' + new URLSearchParams(p)).then(parse).catch(offline),
+  post: b => fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b) }).then(parse).catch(offline)
 };
 
 let products = [], cfg = {}, cat = 'All', voucher = '', fulfil = 'Pickup';
@@ -19,8 +24,9 @@ const show = v => { document.querySelectorAll('.view').forEach(s => s.hidden = s
 
 /* ---------- load ---------- */
 async function init() {
+  if (API_URL.includes('PASTE_')) { $('#grid').textContent = 'Setup needed: paste your Apps Script /exec URL into API_URL at the top of app.js.'; return; }
   const [p, c] = await Promise.all([api.get({ action: 'products' }), api.get({ action: 'config' })]);
-  if (!p.ok || !c.ok) { $('#grid').textContent = 'The shop could not load. Refresh the page to try again.'; return; }
+  if (!p.ok || !c.ok) { $('#grid').textContent = 'The shop could not load: ' + (p.error || c.error); return; }
   products = p.products; cfg = c.config;
   cart = cart.filter(i => products.some(x => x.id === i.id));
 
