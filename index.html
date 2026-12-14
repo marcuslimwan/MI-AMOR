@@ -1,15 +1,73 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Store test</title></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi Amor</title>
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-  <h1>Store API test</h1>
-  <pre id="out">Loading...</pre>
-  <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbzWZRB1Y9YyZZJPQ8uR5CIkUIHl6gJc_Wo2XJ8spXpgbzvoq3tSfBfCvtJKLSRC9V42/exec';
-    fetch(API_URL + '?action=products')
-      .then(r => r.json())
-      .then(d => document.getElementById('out').textContent = JSON.stringify(d, null, 2))
-      .catch(e => document.getElementById('out').textContent = 'Error: ' + e);
-  </script>
+<div id="banner" hidden></div>
+<header>
+  <a class="logo" href="#" data-view="shop">Mi Amor</a>
+  <nav>
+    <button data-view="shop">Shop</button>
+    <button data-view="track">Track order</button>
+    <button data-view="cart">Cart (<span id="count">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+  <section id="shop" class="view">
+    <div id="cats"></div>
+    <div id="grid" class="grid">Loading…</div>
+  </section>
+
+  <section id="cart" class="view" hidden>
+    <h2>Your cart</h2>
+    <div id="lines"></div>
+    <form id="co" hidden>
+      <h3>Your details</h3>
+      <input name="name" placeholder="Full name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="phone" placeholder="Mobile number" required>
+
+      <h3>Get your order</h3>
+      <label><input type="radio" name="fulfil" value="Pickup" checked> Booth pickup</label>
+      <label><input type="radio" name="fulfil" value="Delivery"> Delivery</label>
+      <div id="pickup"><p id="loc"></p><select name="pickupDate"></select></div>
+      <div id="delivery" hidden><textarea name="address" rows="3" placeholder="Delivery address"></textarea></div>
+
+      <h3>Voucher</h3>
+      <div class="row"><input id="vcode" placeholder="Voucher code"><button type="button" id="vbtn" class="btn">Apply</button></div>
+      <p id="vmsg"></p>
+      <div id="totals"></div>
+
+      <h3>Payment</h3>
+      <div id="pay"></div>
+      <select name="method"></select>
+      <input name="ref" placeholder="Payment reference number" required>
+      <label>Payment screenshot <input name="proof" type="file" accept="image/*" required></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p id="err" class="err"></p>
+      <button class="btn" id="place">Place order</button>
+    </form>
+  </section>
+
+  <section id="track" class="view" hidden>
+    <h2>Track your order</h2>
+    <form id="tf">
+      <input name="id" placeholder="Order ID (e.g. ORD-260210-AB12C)" required>
+      <input name="email" type="email" placeholder="Email used for the order" required>
+      <button class="btn">Check status</button>
+    </form>
+    <div id="tres"></div>
+  </section>
+
+  <section id="done" class="view" hidden></section>
+</main>
+
+<footer id="foot"></footer>
+<script src="app.js"></script>
 </body>
 </html>
