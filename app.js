@@ -1,5 +1,5 @@
 /* Storefront logic. Design team: restyle index.html and style.css freely; keep the element ids used here. */
-const API_URL = 'PASTE_YOUR_EXEC_URL_HERE';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzWZRB1Y9YyZZJPQ8uR5CIkUIHl6gJc_Wo2XJ8spXpgbzvoq3tSfBfCvtJKLSRC9V42/exec';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
